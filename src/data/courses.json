@@ -117,8 +117,14 @@
     ]
   },
   "SECCIÓN TALLERES": {
-    "Descripción": "Dirigido especialmente a médicos/as y residentes. Empezamos con conceptos básicos en ecografía y E-fast. Próximamente se publicarán otros cursos en ecografía.",
-    "cursos": [
+    "Descripción": "Dirigido especialmente a médicos/as y residentes. Seguimos con la ecografía para descartar la trombosis venosa profunda en Urgencias.",
+    "ECOGRAFÍA TROMBOSIS VENOSA PROFUNDA": [
+      {
+        "Title": "ECOGRAFÍA TROMBOSIS VENOSA PROFUNDA",
+        "For": "Profesionales urgencias",
+        "Date": "10 noviembre 2026",
+        "Link": "https://www.inscribirme.com/tallerecografiatrombosisvenosaprofundaurgencias1"
+      }
     ]
   },
   "SECCIÓN TALLERES ENFERMERÍA": {
