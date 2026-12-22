@@ -16,10 +16,10 @@ export type SectionWithGroups = {
 };
 
 export type CoursesData = {
-  "SECCIÓN RCP": SectionFlat;
+  "SECCIÓN RCP": SectionWithGroups;
   "SECCIÓN TRAUMA GRAVE": SectionWithGroups;
   "SECCIÓN TALLERES ACREDITADOS": SectionWithGroups;
-  "SECCIÓN TALLERES": SectionFlat;
+  "SECCIÓN TALLERES": SectionWithGroups;
   "SECCIÓN TALLERES ENFERMERÍA": SectionWithGroups;
   "SECCIÓN VÍA AÉREA URGENCIAS": SectionWithGroups;
 };

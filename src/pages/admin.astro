@@ -1,0 +1,129 @@
+---
+import '../styles/global.css';
+import { getSections } from '../data/sections.config';
+
+// Títulos visibles de cada sección, para no mostrar las claves del JSON
+const titles = Object.fromEntries(
+  getSections().map((section) => [section.dataKey, section.title]),
+);
+const input =
+  'mt-1 w-full rounded-lg border border-gray-400 bg-white px-3 py-2 text-gray-900';
+const primary =
+  'rounded-lg bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800 disabled:opacity-50';
+const secondary =
+  'rounded-lg border border-gray-400 bg-white px-4 py-2 font-medium text-gray-800 hover:bg-gray-100 disabled:opacity-50';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Gestión de cursos</title>
+  </head>
+  <body
+    class="min-h-screen bg-gray-50 text-gray-900"
+    data-titles={JSON.stringify(titles)}
+  >
+    <main class="mx-auto max-w-5xl px-4 pt-8 pb-32">
+      <header class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 class="text-2xl font-bold">Gestión de cursos</h1>
+        <div class="flex items-center gap-4 text-sm">
+          <a class="text-blue-700 underline" href="/" target="_blank"
+            >Ver la web</a
+          >
+          <button
+            id="logout"
+            class="text-blue-700 underline"
+            type="button"
+            hidden
+          >
+            Cerrar sesión
+          </button>
+        </div>
+      </header>
+
+      <p id="status" role="status" class="mb-6 rounded-lg px-4 py-3" hidden></p>
+
+      <form id="login" class="mx-auto max-w-sm space-y-4" hidden>
+        <h2 class="text-lg font-semibold">Iniciar sesión</h2>
+        <label class="block text-sm font-medium">
+          Usuario
+          <input
+            class={input}
+            name="user"
+            type="text"
+            autocapitalize="none"
+            autocomplete="username"
+            required
+          />
+        </label>
+        <label class="block text-sm font-medium">
+          Contraseña
+          <input
+            class={input}
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+        </label>
+        <button id="login-submit" class={`${primary} w-full`}>Entrar</button>
+      </form>
+
+      <div id="editor" hidden>
+        <p class="mb-6 text-gray-700">
+          Edita los cursos y pulsa <strong>Publicar cambios</strong> cuando hayas
+          terminado con todos. Nada se ve en la web hasta entonces.
+        </p>
+        <div id="sections" class="space-y-4"></div>
+      </div>
+    </main>
+
+    <div
+      id="bar"
+      class="fixed inset-x-0 bottom-0 border-t border-gray-300 bg-white"
+      hidden
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3"
+      >
+        <p id="pending" class="text-sm text-gray-700"></p>
+        <div class="flex flex-wrap gap-2">
+          <button id="remove-past" class={secondary} type="button"
+            >Quitar cursos pasados</button
+          >
+          <button id="preview" class={secondary} type="button"
+            >Vista previa</button
+          >
+          <button id="publish" class={primary} type="button"
+            >Publicar cambios</button
+          >
+        </div>
+      </div>
+    </div>
+
+    <dialog
+      id="dialog"
+      aria-labelledby="dialog-title"
+      class="m-auto max-h-[85vh] w-[min(56rem,92vw)] overflow-y-auto rounded-xl bg-white p-6 text-gray-900 backdrop:bg-black/50"
+    >
+      <h2 id="dialog-title" class="mb-4 text-lg font-semibold"></h2>
+      <div id="dialog-body"></div>
+      <div class="mt-6 flex justify-end gap-2">
+        <button id="dialog-close" class={secondary} type="button"
+          >Seguir editando</button
+        >
+        <button id="dialog-confirm" class={primary} type="button"
+          >Publicar ahora</button
+        >
+      </div>
+    </dialog>
+
+    <datalist id="audiences"></datalist>
+    <noscript>Este panel necesita JavaScript.</noscript>
+    <script src="../scripts/admin.client.ts"></script>
+  </body>
+</html>

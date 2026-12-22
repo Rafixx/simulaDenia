@@ -14,6 +14,7 @@ npm run build     # Build to ./dist/
 npm run preview   # Preview production build
 npm run format    # Prettier format src/**/*.{ts,astro,css}
 npx astro check   # TypeScript + Astro type checking
+npm test          # Unit tests for the course model and admin API (node --test)
 ```
 
 ## Architecture
@@ -48,6 +49,17 @@ Top-level keys are section names (e.g. `"SECCIÓN RCP"`). Each section has a `"D
 - `Date` is a free-text string, rendered literally — never parsed as a JS `Date`. (Recent commits fixed date-format typos by hand for this reason.)
 
 When adding or editing courses, keep the bilingual description in `src/data/translations.ts` (section descriptions live there, not in the JSON).
+
+## Course admin panel (`/admin`)
+
+Course editors update `courses.json` from `/admin` without touching the repo. Setup and usage: `docs/PANEL_CURSOS.md`.
+
+- `src/pages/admin.astro` + `src/scripts/admin.client.ts`: UI (vanilla TS), shared `gestor` account
+- `src/lib/coursesModel.ts`: validation, dates and serialization, shared by browser and server
+- `netlify/functions/courses.mts` → `netlify/lib/coursesApi.ts`: `/api/courses`; requires a session and commits to `master` through the GitHub API
+- `netlify/functions/session.mts` → `netlify/lib/session.ts`: `/api/session`; checks `COURSES_ADMIN_PASSWORD` and sets a signed cookie
+
+The panel only accepts dates as `D mes AAAA` and `https://` links. Keep that format when editing the JSON by hand, and `git pull` first: the panel commits to `master`.
 
 ## Git
 
