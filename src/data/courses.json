@@ -2,15 +2,7 @@
   "SECCIÓN RCP": {
     "Descripción": "Si no tienes experiencia apúntate al Soporte Vital Básico para entrenar las compresiones torácicas y el uso del desfibrilador. Si ya tienes experiencia, da un paso más y entrena el Soporte Vital Avanzado con casos simulados.",
     "SOPORTE VITAL BÁSICO": [],
-    "SOPORTE VITAL AVANZADO": [],
-    "SOPORTE VITAL MEDIO": [
-      {
-        "Title": "SOPORTE VITAL MEDIO",
-        "For": "Todo el personal",
-        "Date": "6 abril 2027",
-        "Link": "https://simuladenia.netlify.app/"
-      }
-    ]
+    "SOPORTE VITAL AVANZADO": []
   },
   "SECCIÓN TRAUMA GRAVE": {
     "Descripción": "Aprenderás cómo inmovilizar a un paciente con trauma grave y realizar la transferencia a la camilla. Podrás aprender los criterios de triaje para activación del Código Trauma, así como la transferencia de información entre equipos.",
